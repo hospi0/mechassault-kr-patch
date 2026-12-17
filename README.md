@@ -1,6 +1,6 @@
-# 맥어썰트 (MechAssault, Xbox USA/Europe판) 한글 패치
+# 멕어썰트 (MechAssault, Xbox USA/Europe판) 한글 패치
 
-MechAssault(Xbox)의 시험 단계 한글 패치입니다. 배포 묶음(xdelta)은 릴리즈에 있습니다.
+MechAssault(Xbox)의 한글 패치입니다. 배포 묶음(xdelta)은 릴리즈에 있습니다.
 
 - 적용 대상: MechAssault (USA, Europe) (En,Fr,De).xiso.iso
 - 원본 md5: `5447C4D3A0FE3911E0466C5BDD2900E1`
