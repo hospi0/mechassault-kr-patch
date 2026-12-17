@@ -20,6 +20,7 @@ import d1bank
 BASE = 0x10000; NEWVA = int(os.environ.get('KR_VA', '0x53B000'), 16)
 OPEN, OPEN_RET = 0x32610, 0x32617
 FRAME, FRAME_RET = 0x48960, 0x48966        # ★그리기 루프 7곳(메뉴 0x14570·미션 0x12FE0·컷신 0x148F0·0x158C0·0x85000·0xCC840·0xDDD90)이 모두 Present 바로 앞에서 부름
+LANGSEL = 0x201190
 MENU_RA = 0x14713                           # 메뉴·브리핑 루프에서 부를 때의 반환 주소 → 메뉴 위치, 나머지는 게임 위치 (12-17 2차 실기: 컷신 루프 0x148F0 은 앞 두 훅을 안 지남)
 DRAWSTR, STRW = 0x7B2F0, 0x7AD70
 GAME, KTC = 0x384978, 0x2E7E24
@@ -256,6 +257,9 @@ def build(src, lang):
     b[o:o + 7] = b'\xe9' + struct.pack('<i', k_open - OPEN - 5) + b'\x90\x90'
     o = FRAME + f; assert b[o:o + 6] == bytes.fromhex('568bf18d4e28')
     b[o:o + 6] = b'\xe9' + struct.pack('<i', k_frame - FRAME - 5) + b'\x90'
+    # ★언어 고르기 0x201190 → 항상 1(영어 = 한글 자리). 일본·아시아 본체 + 영어 아닌 언어면 한글을 안 넣은 Japanese 폴더를 읽던 문제(docs §18)
+    o = LANGSEL + f; assert b[o:o + 7] == bytes.fromhex('5657e839ffffff')
+    b[o:o + 6] = bytes.fromhex('b801000000c3')
     raw = bytes(b[P(b, t + 12):P(b, t + 12) + P(b, t + 16)]); b[t + 0x24:t + 0x38] = hashlib.sha1(struct.pack('<I', len(raw)) + raw).digest()
     return bytes(b)
 

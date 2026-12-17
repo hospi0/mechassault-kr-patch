@@ -12,6 +12,7 @@ def ram(d):
     while len(out) < total:
         fl = d[p]; p += 1
         if fl == 0: out += bytes(chunk); continue                     # 0 = 빈 조각(길이 없음)
+        if fl == 2: out += d[p:p + chunk]; p += chunk; continue       # 2 = 압축 안 한 조각(2026-12-17 세가 GT)
         assert fl == 1, (hex(p), fl)
         n = struct.unpack_from('<I', d, p)[0]; p += 4; out += zlib.decompress(d[p:p + n]); p += n
     assert len(out) == total and p <= off + size, (len(out), total, hex(p), hex(off + size))
